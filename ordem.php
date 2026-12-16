@@ -1,18 +1,30 @@
 <?php
 
 $notas = [
-    10,
-    8,
-    9,
-    7
+    [
+        'aluno ' => 'Maria',
+        'nota' => 10,
+    ],
+    [
+        'aluno' => 'Vinícius',
+        'nota' => 6,
+    ],
+    [
+        'aluno' => 'Ana',
+        'nota' => 9,
+    ],
 ];
 
-$notasOrdenadas = $notas;
-sort($notasOrdenadas);
+function ordenaNotas(array $nota1, array $nota2): int {
+    if ($nota1['nota'] > $nota2['nota']) {
+        return -1;
+    }
+    if ($nota2['nota'] > $nota1['nota']) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
 
-
-echo "Desodernandas: " . PHP_EOL;
+usort($notas, 'ordenaNotas');
 var_dump($notas);
-
-echo "Ordenadas: " . PHP_EOL;
-var_dump($notasOrdenadas);
