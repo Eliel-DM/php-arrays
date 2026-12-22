@@ -2,18 +2,23 @@
 
 
 $notasBimestre1 = [
+    'Vinicius' => 6,
+    'João' => 8,
     'Ana' => 10,
-    'Jão' => 8,
-    'Maria' => 7,
     'Roberto' => 7,
-    'Vinicius' => 9,
+    'Maria' => 9,
 ];
 
 $notasBimestre2 = [
-    'Vinicius' => 7,
-    'Ana' => 10,
-    'Jão' => 8,
-    'Maria' => 7,
+    'João' => 8,
+    'Ana' => 9,
+    'Roberto' => 7,
+
 ];
 
-var_dump(array_diff_assoc($notasBimestre1, $notasBimestre2));
+$alunosFaltantes = array_diff_key($notasBimestre1, $notasBimestre2);
+$nomesAlunos = array_keys($alunosFaltantes);
+$notasAlunos = array_values($alunosFaltantes);
+
+var_dump(array_combine($notasAlunos, $nomesAlunos));
+var_dump(array_flip($alunosFaltantes));
