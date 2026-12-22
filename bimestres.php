@@ -16,4 +16,4 @@ $notasBimestre2 = [
     'Maria' => 7,
 ];
 
-var_dump(array_diff_key($notasBimestre1, $notasBimestre2));
+var_dump(array_diff_assoc($notasBimestre1, $notasBimestre2));
