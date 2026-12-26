@@ -23,4 +23,5 @@ $alunos2022[] = 'Luiz';
 echo array_unshift($alunos2022, 'Stephane', 'Rafaela') . PHP_EOL;
 
 echo array_pop($alunos2022) . PHP_EOL;
+
 var_dump($alunos2022);
