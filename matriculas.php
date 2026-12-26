@@ -10,10 +10,19 @@ $alunos2021 = [
 ];
 
 $novosAlunos = [
-    0 => 'Patricia',
+    'Patricia',
+    'Nico',
+    'Kilderson',
+    'Daiane',
+    'Quinto nome',
+    'Patricia',
     'Nico',
     'Kilderson',
     'Daiane',
 ];
 
+//$alunos2022 = $alunos2021 + $novosAlunos; Outro resultado.
+
 $alunos2022 = array_merge($alunos2021, $novosAlunos);
+
+var_dump($alunos2022);
