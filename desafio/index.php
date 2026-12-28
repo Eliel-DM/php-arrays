@@ -1,5 +1,7 @@
 <?php
 
+include_once __DIR__ . "/boletim.php";
+
 // Notas do 1º bimestre (aluno => nota)
 $notasBimestre1 = [
     'Vinicius' => 6,
