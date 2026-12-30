@@ -29,13 +29,14 @@ $dadosAluno = [
     'idade' => 21,
 ];
 
-function boletimDoSegundoBimestre(array $notasBimestre1, array $notasBimestre2): array {
-    $alunosFaltantesSegundoBimestre =  array_diff_key($notasBimestre1, $notasBimestre2);
-    $alunosFaltantesSegundoBimestreSemNotasAtribuidas = array_fill_keys(array_keys($alunosFaltantesSegundoBimestre), null);
-    $boletimConsolidadoSegundoBimestre = array_merge($alunosFaltantesSegundoBimestreSemNotasAtribuidas, $notasBimestre2);
-    arsort($boletimConsolidadoSegundoBimestre);
-    return $boletimConsolidadoSegundoBimestre;
+// 
+$ArrayBoletimDoSegundoBimestre = boletimDoSegundoBimestreOrdenadoPorNota($notasBimestre1, $notasBimestre2);
+
+$count = 0;
+foreach ($ArrayBoletimDoSegundoBimestre as $aluno => $nota) {
+    $count++;
+    if ($nota == null) {
+        $nota = "NULL";
+    }
+    echo "$count" . 'º ' . $aluno . " -> "  . "$nota" . PHP_EOL;
 }
-
-
-print_r(boletimDoSegundoBimestre($notasBimestre1, $notasBimestre2));
